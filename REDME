@@ -1,0 +1,63 @@
+1. Element Selectors
+
+getElementById → This grabs one element that has a unique ID. It’s really fast.
+
+getElementsByClassName → Gets all elements with the same class and gives you a collection that updates automatically if you change the page.
+
+querySelector → Lets you use CSS style selectors (like .class or #id) and finds the first match.
+
+querySelectorAll → Same as querySelector, but gets all matches at once. It doesn’t update if you add new elements later.
+
+2. Creating and Adding Elements
+
+To make a new element and put it in the page, you do three things:
+
+Create it:
+
+const newDiv = document.createElement('div');
+
+Set it up: Add text or classes, like
+
+newDiv.textContent = 'Hello!';
+
+Insert it: Put it somewhere in the page
+
+document.body.appendChild(newDiv); // adds at the end
+
+You can also use prepend(), before(), or after() depending on where you want it.
+
+3. Event Bubbling
+
+When you click or do something on an element, the event first happens on that element, and then moves up to its parents automatically.
+
+Example:
+
+You click a button inside a <div>.
+
+The click runs on Button → Div → Body → HTML → Document.
+
+That’s why it’s called “bubbling,” like bubbles going up.
+
+4. Event Delegation
+
+Instead of putting a click or hover listener on every single child, you can just put one listener on the parent.
+
+Then, when a child is clicked, the event bubbles up to the parent.
+
+You check event.target to see which child was clicked.
+
+Why it’s good:
+
+Saves memory (less code, fewer listeners)
+
+Works even if you add new children later
+
+5. preventDefault() vs stopPropagation()
+
+preventDefault() → Stops the browser’s default action.
+
+Example: Clicking a link won’t go to the URL. Submitting a form won’t refresh the page.
+
+stopPropagation() → Stops the event from bubbling up.
+
+Example: A button click inside a div won’t trigger the div’s click handler.
